@@ -1587,3 +1587,8 @@ body {
   .day-grid { gap: 5px; }
   .speech { right: -40px; }
 }
+
+/* --- 함께 훈련하는 작은 덩이 (v2.5) --- */
+.m-buddy {
+  animation: m-float 1.7s ease-in-out infinite;
+}
