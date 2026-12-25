@@ -10,7 +10,7 @@
     />
     <meta name="theme-color" content="#57d6d9" />
     <title>진담중국어 - 중국어 덩어리 훈련 관용구</title>
-    <link rel="stylesheet" href="style.css?v=2.5" />
+    <link rel="stylesheet" href="style.css?v=2.5.1" />
 
     <!-- 앱 아이콘 (홈 화면 추가 · 브라우저 탭) -->
     <link rel="icon" href="icons/favicon.ico" sizes="any" />
@@ -71,11 +71,11 @@
             'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;font-family:inherit');
           box.innerHTML =
             '<div style="background:#fff;border-radius:20px;padding:24px 20px;max-width:340px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)">' +
-            '<div style="font-size:40px;line-height:1">🌐</div>' +
+            '<div style="font-size:40px;line-height:1"></div>' +
             '<h2 style="margin:10px 0 8px;font-size:19px;color:var(--main-dark,#333)">크롬에서 열어 주세요</h2>' +
             '<p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#475569">크롬에서 열어야 원어민 음성이 깨끗하게 나오고<br>학습 기록도 잘 저장돼요.</p>' +
             '<button id="cg-open" style="display:block;width:100%;padding:13px;border:none;border-radius:14px;background:var(--main-color,#f09846);color:#fff;font-size:16px;font-weight:800;margin-bottom:8px">크롬으로 열기</button>' +
-            '<button id="cg-copy" style="display:block;width:100%;padding:11px;border:1.5px solid #cbd5e1;border-radius:14px;background:#fff;color:#334155;font-size:14px;font-weight:700;margin-bottom:8px">🔗 링크 복사하기</button>' +
+            '<button id="cg-copy" style="display:block;width:100%;padding:11px;border:1.5px solid #cbd5e1;border-radius:14px;background:#fff;color:#334155;font-size:14px;font-weight:700;margin-bottom:8px"> 링크 복사하기</button>' +
             '<a id="cg-store" href="' + storeUrl + '" style="display:block;font-size:13px;color:#64748b;margin:6px 0 10px">크롬이 없나요? 크롬 설치하기</a>' +
             '<button id="cg-stay" style="background:none;border:none;color:#94a3b8;font-size:13px;text-decoration:underline">그냥 여기서 할게요</button>' +
             '</div>';
@@ -87,7 +87,7 @@
           };
           document.getElementById('cg-copy').onclick = function () {
             var btn = this;
-            var done = function () { btn.textContent = '✅ 복사했어요! 크롬 주소창에 붙여넣어 주세요'; };
+            var done = function () { btn.textContent = ' 복사했어요! 크롬 주소창에 붙여넣어 주세요'; };
             if (navigator.clipboard && navigator.clipboard.writeText) {
               navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(); });
             } else fallbackCopy();
@@ -119,7 +119,7 @@
     <!-- 1. 게임 소개 팝업 -->
     <div id="popup-intro" class="popup hidden">
       <div id="intro-page-1" class="popup-page active">
-        <h2>👋 환영합니다!</h2>
+        <h2>환영합니다!</h2>
         <div class="intro-scroll-content">
           <p>
             이 게임은 중국어를 더 쉽고 자연스럽게 말할 수 있도록 만들었습니다.
@@ -129,7 +129,7 @@
             덩어리째 익혀, 문장이 입에서 자연스럽게 나오도록 설계된 훈련입니다.
           </p>
 
-          <h3 class="intro-sub">🎯 목표</h3>
+          <h3 class="intro-sub">목표</h3>
           <p><strong>"중국어가 입에서 툭! 튀어나오게 만들기."</strong></p>
           <p>
             게임을 할 때는 버튼을 누를 때마다
@@ -137,24 +137,24 @@
             것보다 직접 말할 때 효과가 훨씬 커집니다.
           </p>
 
-          <h3 class="intro-sub">📅 추천 학습법</h3>
+          <h3 class="intro-sub">추천 학습법</h3>
           <p>하루 10문장<br />10일 동안 총 100문장 반복 훈련</p>
           <p>
             단어가 아니라 덩어리로,<br />공부가 아니라 반복으로,<br />중국어가
             입에서 툭! 나옵니다.
           </p>
 
-          <h3 class="intro-sub">💡 더 효과적으로 활용하려면</h3>
+          <h3 class="intro-sub"> 더 효과적으로 활용하려면</h3>
           <p>
             먼저 훈련 영상이나 훈련서로 학습한 뒤, 이 게임으로 반복 복습하면
             학습 효과가 더욱 높아집니다.
           </p>
 
           <div class="credits">
-            🎥 훈련 영상 : 유튜브 〈중툭튀, 진담〉<br />
-            📘 교재 : 덩어리로 중국어문장 만들기 훈련 조동사<br /><br />
-            🌟 제작 : 진담중국어 전진아<br />
-            🌟 개발 : Dukimi
+            훈련 영상 : 유튜브 〈중툭튀, 진담〉<br />
+            교재 : 덩어리로 중국어문장 만들기 훈련 조동사<br /><br />
+            제작 : 진담중국어 전진아<br />
+            개발 : Dukimi
           </div>
 
           <div class="copyright">
@@ -176,7 +176,7 @@
       </div>
 
       <div id="intro-page-2" class="popup-page hidden">
-        <h2>📢 새로워진 기능</h2>
+        <h2>새로워진 기능</h2>
         <p class="update-badge">2026. 12. 25 업데이트 · v2.5</p>
         <div class="intro-scroll-content">
           <h3 class="intro-sub">콧수염 덩이도 함께 훈련해요 (NEW)</h3>
@@ -184,64 +184,64 @@
             머리띠를 맨 꼬마 씨앗 <strong>덩이</strong>가 옆에서 같이 응원해요.
           </p>
 
-          <h3 class="intro-sub">🌐 어디서 열어도 크롬으로</h3>
+          <h3 class="intro-sub">어디서 열어도 크롬으로</h3>
           <p>
             카카오톡·문자·인스타그램 등 어디서 링크를 눌러도 자동으로
             <strong>크롬</strong>에서 열려요. 크롬이 없으면 설치 화면으로 안내해요.
           </p>
 
-          <h3 class="intro-sub">📅 DAY 골라 풀기</h3>
+          <h3 class="intro-sub">DAY 골라 풀기</h3>
           <p>
             로비에서 WEEK를 누르면 <strong>DAY 1~5</strong> 중 골라서 조금씩 풀 수
-            있어요. 한 주를 한 번에 풀고 싶으면 📚 WEEK 전체 풀기를 누르세요.
+            있어요. 한 주를 한 번에 풀고 싶으면 WEEK 전체 풀기를 누르세요.
           </p>
 
-          <h3 class="intro-sub">🐾 새 친구 아기고래</h3>
+          <h3 class="intro-sub">새 친구 아기고래</h3>
           <p>
             아기고래가 옆에서 함께 훈련해요. 맞히면 기뻐하고, 틀리면 같이
             아쉬워해요. 로비에서 아기고래를 눌러 보세요!
           </p>
 
-          <h3 class="intro-sub">👀 정답보기</h3>
+          <h3 class="intro-sub"> 정답보기</h3>
           <p>
-            막히면 화면 왼쪽 아래 👀 정답보기로 정답을 확인할 수 있어요. 단,
+            막히면 화면 왼쪽 아래  정답보기로 정답을 확인할 수 있어요. 단,
             정답을 본 문장은 <strong>직접 한 번 더 맞혀야</strong> 다음 문장으로
             넘어갈 수 있어요.
           </p>
 
-          <h3 class="intro-sub">✋ 끌어다 놓기 & ↩ 뒤로가기</h3>
+          <h3 class="intro-sub">끌어다 놓기 & ↩ 뒤로가기</h3>
           <p>
             카드를 꾹 눌러 끌면 원하는 자리, 카드와 카드 <strong>사이</strong>에도
             넣을 수 있어요. 놓은 카드도 끌어서 자리를 옮기거나, 칸 밖으로 빼낼
             수 있어요. ↩ 뒤로가기 버튼은 마지막에 놓은 카드 1장을 되돌립니다.
           </p>
 
-          <h3 class="intro-sub">💡 힌트 & 부분 정답</h3>
+          <h3 class="intro-sub"> 힌트 & 부분 정답</h3>
           <p>
             틀리면 맞게 놓은 카드는 그대로 남고, 틀린 카드만 돌아갑니다.
-            막히면 💡 힌트 버튼으로 다음 카드를 확인할 수 있어요.
+            막히면  힌트 버튼으로 다음 카드를 확인할 수 있어요.
           </p>
 
-          <h3 class="intro-sub">⏰ 시간 초과</h3>
+          <h3 class="intro-sub"> 시간 초과</h3>
           <p>시간이 지나면 다시 도전할 수 있어요.</p>
 
-          <h3 class="intro-sub">📝 이어하기 & 별점</h3>
+          <h3 class="intro-sub">이어하기 & 별점</h3>
           <p>
             중간에 나가도 이 기기에서 이어서 할 수 있고, DAY·WEEK별 최고 별점이
             기록됩니다.
           </p>
 
-          <h3 class="intro-sub">🔁 오답 다시 풀기 & 🗣️ 말하기 도전</h3>
+          <h3 class="intro-sub"> 오답 다시 풀기 & 말하기 도전</h3>
           <p>
             DAY나 WEEK를 끝내면 틀린 문장만 다시 풀 수 있고, 한국어만 보고
             중국어로 말해 보는 말하기 도전도 할 수 있어요.
           </p>
 
-          <h3 class="intro-sub">🎙️ 녹음 & 🐢 느리게 듣기</h3>
+          <h3 class="intro-sub"> 녹음 & 느리게 듣기</h3>
           <p>정답 화면에서 내 발음을 녹음하고, 원어민 음성 속도를 바꿀 수 있어요.</p>
 
 
-          <h3 class="intro-sub">📱 안드로이드 기기 이용 안내</h3>
+          <h3 class="intro-sub">안드로이드 기기 이용 안내</h3>
           <p>
             일부 안드로이드 기기에서는 처음 재생되는 원어민 음성이 일시적으로
             느리게 들릴 수 있습니다. 한두 번 재생한 이후에는 정상 속도로
@@ -249,7 +249,7 @@
           </p>
 
           <p class="closing-remark">
-            즐거운 훈련 되세요! 💪<br />오늘도 중국어가 입에서 '툭!'
+            즐거운 훈련 되세요!<br />오늘도 중국어가 입에서 '툭!'
           </p>
         </div>
         <div class="popup-actions-row">
@@ -264,7 +264,7 @@
 
     <!-- 1.5. 삼성 인터넷 경고 팝업 (삼성 인터넷에서만 표시) -->
     <div id="popup-warning" class="popup hidden">
-      <h2>⚠️ 삼성 인터넷 이용 안내</h2>
+      <h2>삼성 인터넷 이용 안내</h2>
       <div class="warning-body">
         <p>
           <strong>삼성 인터넷 브라우저</strong>에서는 원어민 음성이
@@ -272,20 +272,20 @@
         </p>
         <div class="warning-tip">
           <p>
-            💡 링크를 복사하여 <strong>구글 크롬(Chrome)</strong> 앱으로
-            열어주시면 깨끗한 중국어 원어민 발음으로 학습하실 수 있습니다! 😊
+             링크를 복사하여 <strong>구글 크롬(Chrome)</strong> 앱으로
+            열어주시면 깨끗한 중국어 원어민 발음으로 학습하실 수 있습니다! 
           </p>
           <p>
-            💡 설정 → 애플리케이션 → 앱 목록에서 Chrome 선택 → 기본 브라우저
+             설정 → 애플리케이션 → 앱 목록에서 Chrome 선택 → 기본 브라우저
             앱 → Chrome 선택
           </p>
         </div>
       </div>
       <button id="btn-open-chrome" class="primary-btn full-btn">
-        🌐 크롬으로 바로 열기
+        크롬으로 바로 열기
       </button>
       <button id="btn-copy-link" class="secondary-btn full-btn mt-10">
-        🔗 링크 복사하기
+         링크 복사하기
       </button>
       <button id="btn-close-warning" class="text-btn mt-10">
         그냥 여기서 시작하기
@@ -301,7 +301,7 @@
           ▶ 이어하기
         </button>
         <button id="btn-resume-restart" class="secondary-btn full-btn">
-          🔄 처음부터
+           처음부터
         </button>
         <button id="btn-resume-cancel" class="text-btn">취소</button>
       </div>
@@ -310,11 +310,11 @@
     <!-- 3. 시간 초과 팝업 -->
     <div id="popup-timeout" class="popup hidden">
       <div class="popup-mascot" data-mascot-slot="sad"></div>
-      <h2 class="timeout-title">⏰ 시간 초과!</h2>
-      <p>천천히 다시 도전해 볼까요?<br />막히면 왼쪽 아래 <strong>👀 정답보기</strong>를 눌러 보세요.</p>
+      <h2 class="timeout-title"> 시간 초과!</h2>
+      <p>천천히 다시 도전해 볼까요?<br />막히면 왼쪽 아래 <strong> 정답보기</strong>를 눌러 보세요.</p>
       <div class="stack-btns">
         <button id="btn-timeout-retry" class="primary-btn full-btn">
-          🔁 다시 도전
+           다시 도전
         </button>
       </div>
     </div>
@@ -322,26 +322,26 @@
     <!-- 4. 정답 팝업 -->
     <div id="popup-success" class="popup hidden">
       <div id="success-mascot" class="popup-mascot" data-mascot-slot="happy"></div>
-      <h2 id="success-title" class="success-title">정답입니다! 🎉</h2>
+      <h2 id="success-title" class="success-title">정답입니다!</h2>
       <div class="completed-sentence-box">
         <p id="success-korean"></p>
         <p id="success-chinese"></p>
         <p id="success-pinyin"></p>
       </div>
 
-      <p class="speak-guide">🗣️ 원어민 음성을 듣고 <strong>소리 내어 3번</strong> 말해 보세요!</p>
+      <p class="speak-guide">원어민 음성을 듣고 <strong>소리 내어 3번</strong> 말해 보세요!</p>
 
       <div class="voice-btns">
-        <button id="btn-play-tts" class="btn-voice">🔊 원어민</button>
-        <button id="btn-tts-rate" class="btn-voice rate-btn">🐢 느리게</button>
+        <button id="btn-play-tts" class="btn-voice"> 원어민</button>
+        <button id="btn-tts-rate" class="btn-voice rate-btn">느리게</button>
       </div>
 
       <div id="recorder-box" class="recorder-box">
         <p class="recorder-guide">내 발음을 녹음해서 비교해 보세요! (선택)</p>
         <div class="voice-btns">
-          <button id="btn-record-voice" class="btn-voice">🎙️ 녹음하기</button>
+          <button id="btn-record-voice" class="btn-voice"> 녹음하기</button>
           <button id="btn-play-my-voice" class="btn-voice" disabled>
-            🎧 내 발음
+             내 발음
           </button>
         </div>
       </div>
@@ -354,17 +354,17 @@
     <!-- 5. 복습(결과) 팝업 -->
     <div id="popup-review" class="popup popup-tall hidden">
       <div id="review-mascot" class="popup-mascot" data-mascot-slot="cheer"></div>
-      <h2 id="review-title">오늘의 복습 📚</h2>
+      <h2 id="review-title">오늘의 복습</h2>
       <div id="review-stars" class="review-stars"></div>
       <div id="review-stats" class="review-stats"></div>
       <p class="subtitle small">틀렸거나 힌트를 쓴 문장은 붉은색으로 표시됩니다.</p>
       <div id="review-list" class="review-container"></div>
       <div class="stack-btns">
         <button id="btn-retry-mistakes" class="primary-btn full-btn">
-          🔁 틀린 문장만 다시 풀기
+           틀린 문장만 다시 풀기
         </button>
         <button id="btn-speak-challenge" class="secondary-btn full-btn">
-          🗣️ 말하기 도전
+          말하기 도전
         </button>
         <button id="btn-return-lobby" class="text-btn">로비로 돌아가기</button>
       </div>
@@ -409,7 +409,7 @@
           </header>
           <div id="day-buttons" class="grid-container"></div>
           <div class="lobby-settings">
-            <button id="btn-toggle-bgm" class="chip-btn">🎵 배경음 ON</button>
+            <button id="btn-toggle-bgm" class="chip-btn"> 배경음 ON</button>
             <button id="btn-toggle-pinyin-lobby" class="chip-btn">병음 ON</button>
             <button id="btn-open-intro" class="chip-btn">ⓘ 게임 소개</button>
           </div>
@@ -421,10 +421,10 @@
       <section id="screen-game" class="screen">
         <div class="game-inner">
           <div class="top-nav">
-            <button id="btn-ingame-lobby" class="text-btn">⬅ 로비로</button>
+            <button id="btn-ingame-lobby" class="text-btn"> 로비로</button>
             <span id="progress-text" class="progress-text">1 / 50</span>
             <div class="timer-box">
-              <span class="timer-icon">⏱️</span>
+              <span class="timer-icon"></span>
               <span id="timer">30</span>
             </div>
           </div>
@@ -435,8 +435,8 @@
           <div class="game-header">
             <div class="status-bar">
               <span id="level-indicator" class="badge">표현 1 · 1/4단계</span>
-              <span id="final-badge" class="badge badge-final hidden">🔥 완성 문장</span>
-              <span id="retry-badge" class="badge badge-retry hidden">🔁 오답 복습</span>
+              <span id="final-badge" class="badge badge-final hidden">완성 문장</span>
+              <span id="retry-badge" class="badge badge-retry hidden"> 오답 복습</span>
             </div>
             <div class="korean-box">
               <div id="game-mascot" class="game-mascot" data-mascot-slot="idle"></div>
@@ -458,13 +458,13 @@
           </div>
 
           <div class="game-tools">
-            <button id="btn-hint" class="tool-btn">💡 힌트</button>
+            <button id="btn-hint" class="tool-btn"> 힌트</button>
             <button id="btn-undo" class="tool-btn">↩ 뒤로가기</button>
             <button id="btn-clear" class="tool-btn">↺ 다시 놓기</button>
             <button id="btn-toggle-pinyin" class="tool-btn">병음 ON</button>
           </div>
           <div class="game-footer">
-            <button id="btn-reveal" class="reveal-btn">👀 정답보기</button>
+            <button id="btn-reveal" class="reveal-btn"> 정답보기</button>
           </div>
         </div>
       </section>
@@ -473,9 +473,9 @@
       <section id="screen-speak" class="screen">
         <div class="game-inner">
           <div class="top-nav">
-            <button id="btn-speak-back" class="text-btn">⬅ 로비로</button>
+            <button id="btn-speak-back" class="text-btn"> 로비로</button>
             <span id="speak-progress" class="progress-text">1 / 10</span>
-            <span class="speak-label">🗣️ 말하기 도전</span>
+            <span class="speak-label">말하기 도전</span>
           </div>
           <div class="progress-track">
             <div id="speak-progress-fill" class="progress-fill"></div>
@@ -493,12 +493,12 @@
           </div>
 
           <div class="speak-actions">
-            <button id="btn-speak-reveal" class="primary-btn full-btn">👀 정답 확인</button>
+            <button id="btn-speak-reveal" class="primary-btn full-btn"> 정답 확인</button>
             <div id="speak-after" class="speak-after hidden">
-              <button id="btn-speak-tts" class="btn-voice">🔊 다시 듣기</button>
+              <button id="btn-speak-tts" class="btn-voice"> 다시 듣기</button>
               <div class="self-check">
-                <button id="btn-speak-again" class="secondary-btn">😅 다시 볼래요</button>
-                <button id="btn-speak-ok" class="primary-btn">😎 말했어요!</button>
+                <button id="btn-speak-again" class="secondary-btn">다시 볼래요</button>
+                <button id="btn-speak-ok" class="primary-btn">말했어요!</button>
               </div>
             </div>
           </div>
@@ -508,8 +508,8 @@
 
     <div id="toast" class="toast hidden"></div>
 
-    <script src="mascot.js?v=2.5"></script>
+    <script src="mascot.js?v=2.5.1"></script>
     <script src="data.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=2.5.1"></script>
   </body>
 </html>

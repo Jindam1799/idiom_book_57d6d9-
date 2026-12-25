@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.btn-voice.playing').forEach((b) => b.classList.remove('playing'));
   }
   function updateRateButton() {
-    btnTtsRate.textContent = store.settings.slow ? '🐢 느리게' : '🐇 기본 속도';
+    btnTtsRate.textContent = store.settings.slow ? '느리게' : '기본 속도';
   }
 
   // =========================================================
@@ -304,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function applySettings() {
     document.body.classList.toggle('no-pinyin', !store.settings.pinyin);
     const bgmBtn = $('btn-toggle-bgm');
-    bgmBtn.textContent = store.settings.bgm ? '🎵 배경음 ON' : '🎵 배경음 OFF';
+    bgmBtn.textContent = store.settings.bgm ? ' 배경음 ON' : ' 배경음 OFF';
     bgmBtn.classList.toggle('off', !store.settings.bgm);
     ['btn-toggle-pinyin', 'btn-toggle-pinyin-lobby'].forEach((id) => {
       const b = $(id);
@@ -504,7 +504,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ? `이어하기 ${pr.w.rec.resume.pos} / ${pr.w.total}`
         : `문장 ${pr.w.total}개를 한 번에`;
       all.innerHTML = `
-        <span class="wa-icon">📚</span>
+        <span class="wa-icon"></span>
         <span class="wa-text"><b>${wk.title} 전체 풀기</b><small>${allSub}</small></span>
         <span class="wa-stars">${starsHTML(pr.w.rec.best || 0)}</span>`;
       all.addEventListener('click', () => {
@@ -831,12 +831,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const title = $('success-title');
     if (revealed) {
-      title.textContent = '정답을 확인해요 👀';
+      title.textContent = '정답을 확인해요 ';
       title.classList.add('revealed');
     } else {
       const praise = session.wrong.has(currentIndex()) || session.hinted.has(currentIndex())
-        ? ['정답입니다! 🎉', '해냈어요! 👏']
-        : ['정답입니다! 🎉', '완벽해요! ✨', '한 번에 성공! 🎯'];
+        ? ['정답입니다!', '해냈어요!']
+        : ['정답입니다!', '완벽해요!', '한 번에 성공!'];
       title.textContent = praise[Math.floor(Math.random() * praise.length)];
       title.classList.remove('revealed');
     }
@@ -845,7 +845,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('success-pinyin').textContent = fullPinyin(s);
     $('success-pinyin').classList.toggle('hidden', !store.settings.pinyin);
 
-    $('btn-next-sentence').textContent = revealed ? '🔁 직접 다시 풀기' : '다음 문장 ▶';
+    $('btn-next-sentence').textContent = revealed ? ' 직접 다시 풀기' : '다음 문장 ▶';
     setTimeout(() => openPopup(popups.success), revealed ? 150 : 650);
   }
 
@@ -1112,7 +1112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mascot('game-mascot', 'idle');
     startTimer(timeLimit);
   });
-  // 👀 정답보기 (왼쪽 아래) — 정답을 보여 준 뒤, 그 문장은 직접 다시 풀어야 넘어감
+  //  정답보기 (왼쪽 아래) — 정답을 보여 준 뒤, 그 문장은 직접 다시 풀어야 넘어감
   let mustResolve = false;
   $('btn-reveal').addEventListener('click', () => {
     if (!session || busy || solved) return;
@@ -1203,7 +1203,7 @@ document.addEventListener('DOMContentLoaded', () => {
     myAudio = null;
     myAudioUrl = null;
     btnPlayMyVoice.disabled = true;
-    btnRecordVoice.textContent = '🎙️ 녹음하기';
+    btnRecordVoice.textContent = ' 녹음하기';
     btnRecordVoice.classList.remove('recording');
   }
 
@@ -1227,7 +1227,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mediaRecorder.onstop = () => {
       releaseMic(); // 마이크 사용 표시 끄기
       btnRecordVoice.classList.remove('recording');
-      btnRecordVoice.textContent = '🎙️ 다시 녹음';
+      btnRecordVoice.textContent = ' 다시 녹음';
       if (discardRecording || !audioChunks.length) return;
 
       const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
@@ -1252,7 +1252,7 @@ document.addEventListener('DOMContentLoaded', () => {
       myAudio.play().catch(() => {});
     };
     mediaRecorder.start();
-    btnRecordVoice.textContent = '🛑 멈추기';
+    btnRecordVoice.textContent = ' 멈추기';
     btnRecordVoice.classList.add('recording');
     recordAutoStop = setTimeout(() => stopRecording(false), 15000); // 최대 15초
   });
@@ -1273,7 +1273,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (mustResolve) {
       mustResolve = false;
       loadSentence();
-      showToast('이제 직접 맞혀 보세요! 💪');
+      showToast('이제 직접 맞혀 보세요!');
       return;
     }
     session.pos++;
@@ -1310,7 +1310,7 @@ document.addEventListener('DOMContentLoaded', () => {
       rec.cleared = true;
       rec.resume = null;
       saveStore();
-      $('review-title').textContent = `${unitTitle(session.weekKey)} 완료! 📚`;
+      $('review-title').textContent = `${unitTitle(session.weekKey)} 완료!`;
       starsEl.innerHTML = [1, 2, 3]
         .map((n, i) => `<span class="${stars >= n ? 'on' : 'off'}" style="animation-delay:${i * 0.15}s">★</span>`)
         .join('');
@@ -1318,20 +1318,20 @@ document.addEventListener('DOMContentLoaded', () => {
       mascot('review-mascot', stars >= 3 ? 'cheer' : 'happy');
     } else {
       mascot('review-mascot', 'happy');
-      $('review-title').textContent = '오답 복습 완료! 🔁';
+      $('review-title').textContent = '오답 복습 완료! ';
       starsEl.classList.add('hidden');
     }
     sfx.clear();
 
     $('review-stats').innerHTML = `
-      <span class="stat-chip">✅ 한 번에 성공 ${perfect}</span>
-      <span class="stat-chip bad">❌ 실수 ${session.wrong.size}</span>
-      <span class="stat-chip bad">💡 힌트 ${session.hinted.size}</span>`;
+      <span class="stat-chip"> 한 번에 성공 ${perfect}</span>
+      <span class="stat-chip bad"> 실수 ${session.wrong.size}</span>
+      <span class="stat-chip bad"> 힌트 ${session.hinted.size}</span>`;
 
     buildReviewList(missed);
     const retryBtn = $('btn-retry-mistakes');
     retryBtn.classList.toggle('hidden', missed.size === 0);
-    retryBtn.textContent = `🔁 틀린 문장만 다시 풀기 (${missed.size})`;
+    retryBtn.textContent = ` 틀린 문장만 다시 풀기 (${missed.size})`;
     openPopup(popups.review);
   }
 
@@ -1361,7 +1361,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const play = document.createElement('button');
       play.className = 'icon-btn';
-      play.textContent = '🔊';
+      play.textContent = '';
       play.addEventListener('click', () => playTTS(fullChinese(s)));
       item.append(text, play);
       box.appendChild(item);
@@ -1434,7 +1434,7 @@ document.addEventListener('DOMContentLoaded', () => {
       speak.finished = true;
       $('speak-progress-fill').style.width = '100%';
       $('speak-progress').textContent = `${total} / ${total}`;
-      speakKorean.textContent = `🎉 말하기 도전 완료!\n완성 문장 ${total}개를 모두 말했어요.`;
+      speakKorean.textContent = `말하기 도전 완료!\n완성 문장 ${total}개를 모두 말했어요.`;
       speakKorean.style.whiteSpace = 'pre-line';
       btnSpeakReveal.textContent = '로비로 돌아가기';
       mascot('speak-mascot', 'cheer');
@@ -1442,7 +1442,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     speakKorean.style.whiteSpace = '';
-    btnSpeakReveal.textContent = '👀 정답 확인';
+    btnSpeakReveal.textContent = ' 정답 확인';
     speakKorean.textContent = speak.queue[0].korean;
     mascot('speak-mascot', 'think');
   }
